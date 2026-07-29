@@ -10,7 +10,7 @@ pipeline{
                 retry(2)
             }
             steps{
-                sh "mkdir ~/jenkins-pipeline"
+                sh "mkdir ~/jenkins-pipeline || true"
             }
         }
         stage("add a file"){
