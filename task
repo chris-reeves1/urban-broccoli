@@ -1,0 +1,39 @@
+Task1 Task:
+
+set-up:
+
+    1) Repo with:
+        - jenkinsfile
+        - Dockerfile
+        - app.py
+        - reqs.txt
+
+    2) pipeline job on jenkins
+
+    3) add jenkins to the docker group + reboot
+
+    4) Design + write basci jenkinsfile:
+
+        1) clean-up
+            - delete containers. 
+
+        2) build images
+
+        3) run container stage
+
+acceptance criteria:
+    i put publicIP with correct port into browser and i can 
+    see the app running.
+
+
+Stretch 1:
+    Manually install trivy and run a fs/image scan and 
+    artchive the artifact. See guide in content. 
+
+Stretch 2:
+    Run a simple unit test in the pipeline.
+
+Stretch 3:
+    Push the image to your dockerhub account. 
+    
+
