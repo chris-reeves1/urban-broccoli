@@ -10,7 +10,13 @@ pipeline{
                 retry(2)
             }
             steps{
-                sh "mkdir ~/jenkins-pipeline || true"
+                sh """
+                if [ ! -d jenkins-pipeline ]; then
+                    mkdir jenkins-pipeline
+                else
+                    echo "cant do it"
+                fi
+             """
             }
         }
         stage("add a file"){
