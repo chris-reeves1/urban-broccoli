@@ -1,33 +1,30 @@
 pipeline{
     agent any
-    options{
-        timestamps()
-        timeout(time: 5, unit: "MINUTES")
-    }
     stages{
-        stage("make a directory"){
-            options{
-                retry(2)
-            }
+        stage("clean-up"){
             steps{
-                sh """
-                if [ ! -d jenkins-pipeline ]; then
-                    mkdir jenkins-pipeline
-                else
-                    echo "cant do it"
-                fi
-             """
+                sh "docker rm -f flask-app || true"
             }
         }
-        stage("add a file"){
+        stage("fs security scan"){
             steps{
-                sh "touch ~/jenkins-pipeline/file.txt"
+                sh "trivy fs --format json -o trivy-result.json ."
+            }
+            post{
+                always{
+                    archiveArtifacts artifacts: "trivy-result.json", onlyIfSuccessful: true 
+                }
             }
         }
-    }
-    post{
-        always{
-            archiveArtifacts artifacts: "~/jenkins-pipeline/*.txt", allowEmptyArchive: true
+        stage("build images"){
+            steps{
+                sh "docker build -t flask-app ."
+            }
+        }
+        stage("run the container"){
+            steps{
+                sh "docker run -d -p 80:5500 --name flask-app flask-app"
+            }
         }
     }
 }
